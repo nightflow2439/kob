@@ -1,33 +1,17 @@
 <script>
-import $ from 'jquery'
-import { ref } from 'vue'
+import NavBar from './components/NavBar.vue'
 
 export default {
-  name: 'App',
-  setup() {
-    const bot_name = ref('')
-    const bot_rating = ref('')
-
-    $.ajax({
-      url: 'http://127.0.0.1:3000/pk/getbotinfo',
-      type: 'get',
-      success: resp => {
-        bot_name.value = resp.name
-        bot_rating.value = resp.rating
-      }
-    })
-
-    return {
-      bot_name,
-      bot_rating,
-    }
+  components: {
+    NavBar
   }
 }
 </script>
 
 <template>
-  <div>
-    <div>Bot昵称：{{ bot_name }}</div>
-    <div>Bot战力：{{ bot_rating }}</div>
+  <NavBar />
+  <div class="page">
+    <video class="page-video" autoplay muted loop playsinline src="/background.mp4"></video>
+    <router-view></router-view>
   </div>
 </template>
